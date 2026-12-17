@@ -43,13 +43,13 @@ jobs:
     env:
       CI: 'true'
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
-      GO_VERSION: 1.26.11
+      GO_VERSION: 1.26.12
       FLUTTER_VERSION: 3.44.8
       FLUTTER_COMMIT: 058e0af2c2b57e369d905a03ac9748b0ebf543c6
 
     steps:
       - name: Checkout
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
 
@@ -128,16 +128,16 @@ jobs:
             target=arm64
             if [[ "$(uname -m)" == arm64 ]]; then
               host=arm64
-              digest=e3a42e67a7a8acf450ebada2b074c7ca863000ca514907b7185b45e8f5cdff57
+              digest=8b4ad658d0e26c675a8ea1577dd19720e0abaa71d1b74745fb780e271889674d
             else
               host=amd64
-              digest=394baae971332f2bc783d6e2004ae57101479bd3b06ed8209a3fe3570d4ce498
+              digest=2fe7122cfcb50fd1e41e804402900c9ff142bd00aa9e4ffaa0de4f0340b0b5e6
             fi
           else
             platform=linux
             host=amd64
             target=amd64
-            digest=9849f4e04ee35303714e34fbc3ac8ab44ea3e448a95aa182f91e3b9b79c710ec
+            digest=625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f
           fi
           archive="$RUNNER_TEMP/go.tar.gz"
           curl --fail --silent --show-error --location --retry 2 \
@@ -256,12 +256,12 @@ jobs:
           echo "file=$directory/SHA256SUMS" >> "$GITHUB_OUTPUT"
 
       - name: Attest build provenance
-        uses: actions/attest-build-provenance@e8998f949152b193b063cb0ec769d69d929409be # v2
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ steps.deb.outputs.package || steps.dmg.outputs.package }}
 
       - name: Upload hardened artifact
-        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ${{ matrix.artifact }}-${{ steps.version.outputs.value }}
           path: |
@@ -334,7 +334,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
