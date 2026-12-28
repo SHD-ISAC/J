@@ -44,10 +44,10 @@ class _QuotaRequest extends Fake implements EHRequest {
 
 class _SilentLog extends Fake implements LogService {
   @override
-  void debug(Object msg, [bool withStack = false]) {}
+  Future<void> debug(Object msg, [bool withStack = false]) async {}
 
   @override
-  void error(Object msg, [Object? error, StackTrace? stackTrace]) {}
+  Future<void> error(Object msg, [Object? error, StackTrace? stackTrace]) async {}
 }
 
 void main() {
